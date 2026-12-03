@@ -33,6 +33,22 @@ NO FLAGS from available data — still verify holders/security once the Analyst 
 
 Full samples: [`examples/sample-memo.md`](examples/sample-memo.md) (keyless demo API) and [`examples/sample-memo-analyst.md`](examples/sample-memo-analyst.md) (Analyst key: per-pool liquidity, holder distribution and security flags populated).
 
+## Screenshots
+
+Real runs against the CoinGecko Analyst API (3 Dec 2026), rendered from live terminal output:
+
+**1. Wrapped SOL by mint** — full memo: identity, price/market, per-pool Solana DEX liquidity, holders & security (mint/freeze authority renounced), category comparables, risk flags, verdict. Note the HOLDER CONCENTRATION flag fires honestly here: the top-10 holders of wrapped SOL (custodians/bridges) hold 60.4%, above the stated 50% threshold.
+
+![Wrapped SOL memo run](screenshots/1-wrapped-sol-memo.png)
+
+**2. BONK by ticker** — ticker resolved to its Solana mint; FDV/LIQUIDITY STRETCH (134×) and DEEP DRAWDOWN (−96.5% from ATH) flags fire; verdict ELEVATED RISK with a "what would change this" line.
+
+![BONK memo run](screenshots/2-bonk-memo.png)
+
+**3. JSON mode** (`--json`) — the same grounded data as structured JSON, with every source endpoint listed, for piping into other tools.
+
+![JSON output mode](screenshots/3-json-output.png)
+
 ## How CoinGecko API is used
 
 CoinGecko data is the product: the memo is assembled exclusively from these endpoints, and each section cites its source endpoint inline.
